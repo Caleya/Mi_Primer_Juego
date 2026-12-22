@@ -1,0 +1,200 @@
+# Diagrama de Clases — Proyecto Trilogía Vertical (Cielo · Tierra · Infierno)
+
+Este documento modela la estructura orientada a objetos y servicios de `src/main/js/`, los contratos compartidos (`model/`) y el punto de entrada `api/juzgar.js`, pensado para ser implementado en JavaScript/TypeScript moderno sin sobre-ingeniería.
+
+## 1. Diagrama UML (Mermaid)
+
+```mermaid
+classDiagram
+    %% === ENUMERACIONES ===
+    class Plano {
+        <<enumeration>>
+        CIELO
+        TIERRA
+        INFIERNO
+    }
+
+    class EstadoResultado {
+        <<enumeration>>
+        ABSUELTO
+        PRORROGA
+        CONDENADO
+        VIVO
+        HERIDO
+        MUERTO
+        VALIDO
+        NO_CUELA
+    }
+
+    class OrigenEvaluacion {
+        <<enumeration>>
+        LOCAL_DICT
+        PREFILTER
+        AI
+        FALLBACK_429
+        FALLBACK_SAFETY
+    }
+
+    %% === MODELOS / DTOs (src/main/js/model/) ===
+    class SolicitudJuicioDTO {
+        +Plano plano
+        +string escenarioId
+        +string[] respuestas
+        +EstadoPrevioDTO estadoPrevio
+        +validar() boolean
+    }
+
+    class EstadoPrevioDTO {
+        +string[] lesiones
+        +string[] pecadosPrevios
+        +string[] objetosHeredados
+    }
+
+    class RespuestaJuicioDTO {
+        +boolean ok
+        +ResultadoRondaDTO[] resultados
+        +string errorCodigo
+    }
+
+    class ResultadoRondaDTO {
+        +string id
+        +EstadoResultado estado
+        +number puntos
+        +number rarezaNpc
+        +string etiqueta
+        +string veredicto
+        +OrigenEvaluacion origen
+    }
+
+    class Escenario {
+        +string id
+        +Plano plano
+        +string titulo
+        +string enunciado
+        +string[] listaNegra
+        +string[] comodinesVetados
+    }
+
+    class EntradaDiccionario {
+        +string terminoNormalizado
+        +number puntos
+        +number porcentajeNpc
+        +string remateCorto
+    }
+
+    %% === ENTRADA SERVERLESS (api/) ===
+    class JuzgarEndpoint {
+        +handler(req, res) Promise~void~
+    }
+
+    %% === CONFIGURACIÓN Y UTILIDADES (src/main/js/configuration & util) ===
+    class RateLimiter {
+        -Map~string, number[]~ historialPorIp
+        -number maxPeticionesMinuto
+        +permitir(ip: string) boolean
+    }
+
+    class SafetyFilter {
+        -string[] terminosProhibidos
+        -string[] comodinesVagos
+        +evaluarPreFiltro(texto: string, plano: Plano) ResultadoFiltro
+    }
+
+    class TextNormalizer {
+        +limpiarEspacios(texto: string) string
+        +truncar(texto: string, maxChars: number) string
+        +normalizarClave(texto: string) string
+        +contarPalabras(texto: string) number
+    }
+
+    class ErrorHandler {
+        +construirFallback429(plano: Plano) ResultadoRondaDTO
+        +construirFallbackSafety(plano: Plano) ResultadoRondaDTO
+        +construirFallback402(plano: Plano) ResultadoRondaDTO
+    }
+
+    %% === CAPA DE PARTIDA Y PROMPTS (src/main/js/partida/) ===
+    class PartidaService {
+        -AiJudgeService aiJudge
+        -InfiernoHybridService infiernoHybrid
+        -SafetyFilter safetyFilter
+        -DictionaryRepository dictionaryRepo
+        -RateLimiter rateLimiter
+        -ErrorHandler errorHandler
+        +procesarJuicio(dto: SolicitudJuicioDTO, ip: string) Promise~RespuestaJuicioDTO~
+        -ejecutarCielo(dto: SolicitudJuicioDTO) Promise~ResultadoRondaDTO[]~
+        -ejecutarTierra(dto: SolicitudJuicioDTO) Promise~ResultadoRondaDTO[]~
+    }
+
+    class InfiernoHybridService {
+        -DictionaryRepository dictionaryRepo
+        -AiJudgeService aiJudge
+        -TextNormalizer normalizer
+        +evaluarTanda(escenarioIds: string[], respuestas: string[]) Promise~ResultadoRondaDTO[]~
+        -buscarLocal(escenarioId: string, respuestaRaw: string) ResultadoRondaDTO|null
+        -enviarBatchGemini(pendientes: object[]) Promise~ResultadoRondaDTO[]~
+    }
+
+    class PromptBuilder {
+        +buildCieloPrompt(escenario: Escenario, respuesta: string, estado: EstadoPrevioDTO) PromptPayload
+        +buildTierraPrompt(escenario: Escenario, respuesta: string, estado: EstadoPrevioDTO) PromptPayload
+        +buildInfiernoBatchPrompt(pendientes: object[]) PromptPayload
+    }
+
+    %% === INTEGRACIÓN CON IA ===
+    class AiJudgeService {
+        -string apiKey
+        -string modelName
+        -number timeoutMs
+        -object safetySettings
+        +evaluar(payload: PromptPayload) Promise~object~
+        -ejecutarConTimeout(promise: Promise) Promise~any~
+    }
+
+    %% === REPOSITORIOS / DATOS (src/main/js/db/) ===
+    class DictionaryRepository {
+        -object cieloData
+        -object tierraData
+        -object infiernoData
+        +obtenerEscenario(plano: Plano, id: string) Escenario
+        +buscarEnDiccionarioInfierno(categoriaId: string, claveNormalizada: string) EntradaDiccionario|null
+    }
+
+    class StatsRepository {
+        <<interface>>
+        +registrarRespuesta(categoriaId: string, clave: string) Promise~void~
+        +obtenerRarezaReal(categoriaId: string, clave: string) Promise~number|null~
+    }
+
+    %% === RELACIONES ===
+    JuzgarEndpoint --> PartidaService : delega
+    JuzgarEndpoint --> SolicitudJuicioDTO : construye
+
+    PartidaService --> RateLimiter : consulta
+    PartidaService --> SafetyFilter : filtra
+    PartidaService --> TextNormalizer : sanea
+    PartidaService --> InfiernoHybridService : delega INFIERNO
+    PartidaService --> AiJudgeService : invoca CIELO/TIERRA
+    PartidaService --> DictionaryRepository : lee catálogos
+    PartidaService --> ErrorHandler : maneja fallos
+    PartidaService --> PromptBuilder : genera prompts
+
+    InfiernoHybridService --> DictionaryRepository : busca local
+    InfiernoHybridService --> TextNormalizer : normaliza
+    InfiernoHybridService --> AiJudgeService : envía solo misses
+    InfiernoHybridService --> PromptBuilder : genera batch
+
+    SolicitudJuicioDTO *-- EstadoPrevioDTO : contiene
+    RespuestaJuicioDTO *-- ResultadoRondaDTO : agrupa
+    DictionaryRepository --> Escenario : devuelve
+    DictionaryRepository --> EntradaDiccionario : devuelve
+    PartidaService ..> StatsRepository : v2 (opcional)
+```
+
+## 2. Resumen de responsabilidades por capa
+
+* **`api/juzgar.js` (`JuzgarEndpoint`):** Valida el método `POST`, extrae la IP del cliente, construye el `SolicitudJuicioDTO` y llama a `PartidaService`. Nunca contiene lógica de juego ni claves en texto plano.
+* **`partida/PartidaService`:** Es el director de orquesta. Aplica *rate limit*, normalización, pre-filtro local y deriva cada plano (`CIELO`, `TIERRA`, `INFIERNO`) a su flujo correspondiente.
+* **`partida/InfiernoHybridService`:** Reduce al mínimo el consumo de tokens buscando primero en `infierno.json` y enviando a Gemini únicamente las respuestas no encontradas en una sola petición *batch* (máx. 5).
+* **`partida/AiJudgeService`:** Único archivo que conoce el SDK/REST de Google Gemini. Si mañana se cambia de modelo o proveedor, solo se edita esta clase.
+* **`db/DictionaryRepository`:** En la **v1** lee los JSON estáticos de `src/main/resources/`. En la **v2** podrá conectarse a base de datos sin tocar el resto del sistema.

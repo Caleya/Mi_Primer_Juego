@@ -105,35 +105,6 @@ Alrededor del **80–85 % del código es compartido**. No construir tres aplicac
 ```
 *(`origen` puede ser `"local_dict"`, `"prefilter"`, `"ai"` o `"fallback_429"` para facilitar depuración y métricas).*
 
-### Estructura de carpetas recomendada
-```text
-/
-├── api/
-│   └── juzgar.js              # Endpoint único: rate limit, pre-filtro, routing por plano
-├── server/
-│   ├── data/
-│   │   ├── cielo.json         # Escenarios y listas negras (0 tokens)
-│   │   ├── tierra.json        # Situaciones, vetos y pools de lesiones
-│   │   └── infierno.json      # Categorías + diccionario híbrido (SOLO backend)
-│   ├── prompts/
-│   │   ├── cielo.js           # System prompt y esquema JSON
-│   │   ├── tierra.js
-│   │   └── infierno.js
-│   ├── services/
-│   │   ├── aiJudge.js         # Wrapper de Gemini (con timeout, safetySettings y catch 429)
-│   │   ├── normalize.js       # Limpieza de texto para match local del Infierno
-│   │   └── safetyFilter.js    # Pre-filtro local de odio, datos personales y comodines vagos
-│   └── utils/
-│       └── rateLimit.js       # Límite básico por IP/sesión
-└── src/
-    ├── components/
-    │   ├── EntryModal.jsx     # Aviso +18, reglas y RGPD (obligatorio antes de jugar)
-    │   ├── VerticalMenu.jsx   # Mapa navegable Cielo / Tierra / Infierno
-    │   ├── GameRound.jsx      # UI compartida (temporizador, input adaptable, resultado)
-    │   └── ShareCard.jsx      # Generación de texto con emojis para WhatsApp
-    └── utils/
-        └── storage.js         # localStorage (reto diario, racha)
-```
 
 ---
 
