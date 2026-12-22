@@ -283,7 +283,7 @@ classDiagram
 </details>
 
 <details>
-<summary><strong>Módulo Partida e IA</strong></summary>
+<summary><strong>Módulo Partida</strong></summary>
 
 ```mermaid
 classDiagram
