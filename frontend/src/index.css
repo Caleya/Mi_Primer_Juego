@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@keyframes realm-arrive {
+  from { transform: translateY(var(--scene-offset)); opacity: 0; }
+  48% { opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes realm-depart {
+  from { transform: translateY(0); opacity: 1; }
+  34% { opacity: 1; }
+  to { transform: translateY(var(--scene-offset)); opacity: 0; }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+    svg [style*='realm-arrive'],
+    svg [style*='realm-depart'] {
+      animation-delay: 0ms !important;
+    }
+  }
+}
