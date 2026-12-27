@@ -1,0 +1,22 @@
+{
+  "name": "mi_primer_juego",
+  "version": "1.0.0",
+  "description": "* **Qué es:** Un juego web de humor negro y sátira arbitrado por IA, en español (referentes culturales y costumbrismo de España), diseñado para partidas rápidas desde el móvil o PC.\r * **Identidad diferencial:**\r   * Navegación vertical de **3 pisos** en una sola pantalla/menú principal: entras en la **Tierra** (centro), haces scroll o pulsas hacia arriba para subir al **Cielo** (*God is AI*) y hacia abajo para bajar al **Infierno**.\r   * Cada piso tiene un **verbo, tamaño de texto, criterio de evaluación y ritmo completamente distintos**.\r   * Enfoque humorístico centrado en **burocracia absurda, egoísmo cotidiano, mala suerte y rareza lateral**, no en supervivencia genérica de película.\r * **Restricción crítica #1 — Presupuesto 0 €:** El proyecto no tiene que generar dinero al principio, pero **no puede costar dinero** aunque reciba un pico viral. Todo debe correr en capas gratuitas **sin tarjeta ni cuenta de facturación vinculada**. Si se alcanza un límite, el servicio debe pausarse con un mensaje en personaje, jamás facturar sobrecostes.\r * **Marca y propiedad intelectual:** El nombre paraguas del juego aún está por cerrar. Todo el código, diseño visual, escenarios, prompts y textos deben ser 100 % originales.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Caleya/Mi_Primer_Juego.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Caleya/Mi_Primer_Juego/issues"
+  },
+  "homepage": "https://github.com/Caleya/Mi_Primer_Juego#readme"
+}

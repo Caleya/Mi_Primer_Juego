@@ -1,0 +1,21 @@
+{
+  "animal": { "condicion": "Animal de compañía", "respuestas": {
+    "perro": [2, 92, "Qué original. Siguiente."],
+    "hurón": [52, 12, "Huele a alcantarilla. Me vale."],
+    "rata topo desnuda": [94, 0.4, "Ni yo me atrevo a tocarla."] } },
+  "excusa": { "condicion": "Excusa para no quedar", "respuestas": {
+    "estoy cansado": [4, 80, "Y yo llevo milenios sin siesta."],
+    "tengo lentejas": [78, 2, "Compromiso legumbre. Respetable."] } },
+  "comida": { "condicion": "Comida de bar", "respuestas": {
+    "tortilla": [5, 75, "Con o sin cebolla, qué pereza."],
+    "zarajos": [85, 1, "Tripa enrollada en palo. Precioso."] } },
+  "trabajo": { "condicion": "Trabajo raro", "respuestas": {
+    "youtuber": [3, 70, "Raro era en 2008."],
+    "probador de toboganes": [82, 1, "Envidia infernal."] } },
+  "fiesta": { "condicion": "Algo que hay en una boda", "respuestas": {
+    "novia": [1, 85, "No me digas."],
+    "cuñado borracho": [45, 20, "Clásico de la casa."] } },
+  "playa": { "condicion": "Algo que llevas a la playa", "respuestas": {
+    "toalla": [2, 90, "Qué arrebato de locura."],
+    "olla exprés": [88, 0.5, "Domingueo nivel dios."] } }
+}
