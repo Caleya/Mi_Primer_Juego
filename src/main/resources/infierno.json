@@ -1,8 +1,4 @@
 {
-  "animal": { "condicion": "Animal de compañía", "respuestas": {
-    "perro": [2, 92, "Qué original. Siguiente."],
-    "hurón": [52, 12, "Huele a alcantarilla. Me vale."],
-    "rata topo desnuda": [94, 0.4, "Ni yo me atrevo a tocarla."] } },
   "excusa": { "condicion": "Excusa para no quedar", "respuestas": {
     "estoy cansado": [4, 80, "Y yo llevo milenios sin siesta."],
     "tengo lentejas": [78, 2, "Compromiso legumbre. Respetable."] } },
@@ -17,5 +13,88 @@
     "cuñado borracho": [45, 20, "Clásico de la casa."] } },
   "playa": { "condicion": "Algo que llevas a la playa", "respuestas": {
     "toalla": [2, 90, "Qué arrebato de locura."],
-    "olla exprés": [88, 0.5, "Domingueo nivel dios."] } }
+    "olla exprés": [88, 0.5, "Domingueo nivel dios."] } },
+  "deporte": { "condicion": "Deporte extremo", "respuestas": {
+    "paracaidismo": [3, 80, "Qué adrenalina."],
+    "escalada en hielo": [90, 1, "Frío que pela."] } },
+  "velatorio": { "condicion": "Algo que no debe caerse en un velatorio", "respuestas": {
+    "la urna": [3, 92, "Qué original. Siguiente."],
+    "el móvil": [4, 90, "Hasta el muerto ha pedido silencio."],
+    "la dentadura": [88, 3, "Desafían a los difuntos."],
+    "una croqueta": [94, 0.8, "Menudo buffet funerario."] } },
+  "ibuprofeno": { "condicion": "Síntoma que te curan con Ibuprofeno 600", "respuestas": {
+    "fiebre": [4, 88, "Eso baja con menos dramatismo."],
+    "dolor": [5, 86, "Respuesta con cabeza."],
+    "pierna amputada": [92, 1, "Ahora sí que duele la creatividad."],
+    "infarto leve": [96, 0.5, "No existe, pero te entregaste."] } },
+  "ultimas_palabras": { "condicion": "Últimas palabras poco épicas", "respuestas": {
+    "adiós": [3, 94, "Típico y poco memorable."],
+    "ay": [6, 82, "Con ese plan, mejor callar."],
+    "sujétame el cubata": [93, 1, "Aquí empieza el documental."],
+    "esto no pica": [96, 0.5, "Grandes palabras antes del silencio."] } },
+  "ascensor_noche": { "condicion": "Objeto sospechoso en un ascensor de noche", "respuestas": {
+    "cuchillo": [4, 88, "Clásico de madrugada."],
+    "pistola": [5, 86, "Muy visto, compañero."],
+    "pala y cal": [91, 2, "Eso baja con una sola parada."],
+    "sierra eléctrica": [94, 1, "Huele a noche finísima."] } },
+  "excusa_entierro": { "condicion": "Excusa para faltar a un entierro", "respuestas": {
+    "trabajo": [4, 88, "El jefe puede ser muy cruel."],
+    "malo": [5, 84, "Una excusa medio enferma."],
+    "corte de agua": [92, 1, "Prioridades domésticas."],
+    "cita en Hacienda": [95, 0.7, "Prefieren a la renta antes que al difunto."] } },
+  "sobre": { "condicion": "Algo que se recibe en un sobre", "respuestas": {
+    "multa": [4, 88, "Todos la tememos."],
+    "carta": [3, 92, "Demasiado inocente."],
+    "citación judicial": [90, 2, "Abrir eso requiere coraje."],
+    "mechón de pelo": [96, 0.4, "Esta carta viene con castigo."] } },
+  "apreton": { "condicion": "Lugar para que te estes cagando", "respuestas": {
+    "ascensor": [4, 88, "Qué mala suerte vertical."],
+    "boda": [5, 84, "Subir al altar sí que aprieta."],
+    "misa de difuntos": [92, 1, "La procesión puede salir mal."],
+    "examen oral": [95, 0.7, "Discúlpame, estoy pensando."] } },
+  "herencia": { "condicion": "Herencia", "respuestas": {
+    "deudas": [4, 88, "La herencia más compartida."],
+    "ropa": [5, 86, "Un armario ajeno no emociona."],
+    "lápida a plazos": [94, 0.8, "Compra ahora, descansa después."],
+    "periquito": [89, 2, "Esta herencia habla demasiado."] } },
+  "aeropuerto": { "condicion": "Objeto que pita raro en el aeropuerto", "respuestas": {
+    "bomba": [5, 86, "Muy previsible, casi oficio."],
+    "navaja": [4, 88, "Todos sabíamos lo del bolsillo."],
+    "tupper de callos": [95, 0.6, "El detector pide exorcismo."],
+    "botijo": [92, 1, "Suena raro hasta antes de abrirlo."] } },
+  "urgencias": { "condicion": "Frase para empezar a explicar en urgencias", "respuestas": {
+    "me muero": [4, 88, "Directo al punto."],
+    "ayuda": [5, 86, "Escasa, pero honesta."],
+    "fue una apuesta": [96, 0.5, "La factura ya viene perdida."],
+    "me caí encima": [92, 1, "Encima de qué, no preguntamos."] } },
+  "dormido": { "condicion": "Lugar para quedarte dormido", "respuestas": {
+    "metro": [4, 88, "Te despiertas en otra vida."],
+    "clase": [5, 86, "Un clásico estudiantil."],
+    "mesa de autopsias": [96, 0.4, "Aquí sí que descansas."],
+    "crematorio": [94, 0.8, "Pasaste de la siesta al servicio."] } },
+  "arma_espanola": { "condicion": "Arma", "respuestas": {
+    "navaja": [4, 88, "Típica y mal afilada."],
+    "cuchillo": [5, 84, "Base de presupuesto mínimo."],
+    "sartén de hierro": [92, 1, "De cocina al cine."],
+    "zapatilla": [95, 0.7, "Cinematografía de barrio."] } },
+  "ambulancia": { "condicion": "Algo dentro de una ambulancia", "respuestas": {
+    "perro": [4, 88, "No es precisamente equipo médico."],
+    "músico": [5, 86, "Ahora mismo necesitamos menos solos."],
+    "bombona de butano": [95, 0.6, "Emergencia dentro de la emergencia."],
+    "mesa plegable": [91, 1.5, "Montaje inmediato para el desastre."] } },
+  "bebe": { "condicion": "Regalo para un recién nacido", "respuestas": {
+    "nada": [4, 90, "El vacío también se envuelve."],
+    "carbón": [5, 86, "Tradición innegable."],
+    "desodorante": [94, 0.8, "La indirecta ya camina."],
+    "despertador": [96, 0.5, "Esta sí que viene con odio."] } },
+  "desgracia": { "condicion": "Sonido que anuncia desgracia inminente", "respuestas": {
+    "grito": [4, 88, "Alerta muy clásica."],
+    "freno": [5, 86, "Llegaste tarde a la señal."],
+    "crujido de muela": [92, 1, "Ahora duele hasta escuchar."],
+    "gotera eléctrica": [96, 0.4, "Suena a certificado final."] } },
+  "animal_compania": { "condicion": "Animal de compañía que acaba mal", "respuestas": {
+    "serpiente": [5, 86, "Siempre tenía mala fama."],
+    "tiburón": [6, 82, "Mascota con demasiadas dentaduras."],
+    "mapache": [92, 1, "Se llevó hasta el contrato."],
+    "mosquito trompetero": [96, 0.5, "La vecina jamás lo olvidará."] } }
 }

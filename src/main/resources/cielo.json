@@ -1,5 +1,10 @@
 [
-  { "id": "c1", "enunciado": "Dijiste 'estoy llegando' desde la ducha." },
-  { "id": "c2", "enunciado": "Te comiste el último trozo de tortilla sin preguntar." },
-  { "id": "c3", "enunciado": "Fingiste no ver a tu vecino para no subir con él en el ascensor." }
+  { "id": "c1", "enunciado": "Desenchufaste el respirador del abuelo en la UCI para cargar tú móvil." },
+  { "id": "c2", "enunciado": "El barco se hundía y tiraste a un niño fuera del bote salvavidas." },
+  { "id": "c3", "enunciado": "Le vendiste a tu abuela con cataratas un vibrador de segunda mano diciendole que era un shaker de cola cao." },
+  { "id": "c4", "enunciado": "Encerraste a tu compañero de piso en el baño 14 horas" },
+  { "id": "c5", "enunciado": "Guardaste las cenizas de tu suegra en un bote de Colacao" },
+  { "id": "c6", "enunciado": "Le pusiste un microchip a tu pareja para saber dónde estaba en todo momento." },
+  { "id": "c7", "enunciado": "Te measte en la cama de tu amigo el día que iba a llevar a su novia" },
+  { "id": "c8", "enunciado": "Le dijiste a la familia del vecino que el perro se había «escapado» después de comerte un bordillo dando marcha atrás." }
 ]
