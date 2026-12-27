@@ -1,13 +1,15 @@
-import { readFileSync } from "node:fs";
+import { leerCatalogo } from "./comun.js";
+import { evaluar } from "./aiJudge.js";
 
-const catalogo = JSON.parse(
-  readFileSync(new URL("../../resources/infierno.json", import.meta.url), "utf8")
-);
+const catalogo = leerCatalogo("infierno");
+const REGLAS = `Eres un Diablo que odia lo básico. Para cada elemento, comprueba si cumple la categoría y puntúa 0-100 por rareza. Lo inventado al vuelo (perro morado volador) es 0. Devuelve un resultado por elemento y en el mismo orden: {"resultados":[{"puntos":0,"npc":50,"veredicto":"máximo 12 palabras"}]}`;
 
-export function normalizar(texto) {
+export const mensajeError = "No molestes que juega mi Mallorca. Vuelve luego.";
+
+function normalizar(texto) {
   return texto
     .normalize("NFC").toLowerCase().trim()
-    .replaceAll("ñ", "\u0001")               // protege la ñ
+    .replaceAll("ñ", "\u0001")
     .normalize("NFD").replace(/\p{M}/gu, "")
     .replaceAll("\u0001", "ñ")
     .replace(/\s+/g, " ")
@@ -21,33 +23,54 @@ const diccionario = new Map(
   ])
 );
 
-export const hoy = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-
 function hash(s) {
   let h = 2166136261;
   for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   return h >>> 0;
 }
 
-export function retoDelDia(fecha = hoy()) {
-  return Object.keys(catalogo)
+export const reto = (fecha) =>
+  Object.keys(catalogo)
     .sort((a, b) => hash(fecha + a) - hash(fecha + b))
     .slice(0, 5)
     .map((id) => ({ id, enunciado: catalogo[id].condicion }));
-}
 
-export function juzgar({ escenarioId, respuesta }) {
-  const clave = normalizar(String(respuesta).slice(0, 30));
-  const base = { id: escenarioId, rarezaNpc: null, estado: "NO_CUELA" };
+export async function juzgar(jugadas, escenarios) {
+  const pendientes = [];
 
-  if (!/\p{L}/u.test(clave) || clave.split(" ").length > 3)
-    return { ...base, puntos: 0, veredicto: "Eso no es una respuesta." };
+  const resultados = jugadas.map(({ escenarioId: id, respuesta }) => {
+    const corta = respuesta.slice(0, 30);
+    const clave = normalizar(corta);
+    const r = { id, puntos: 0, rarezaNpc: null, estado: "NO_CUELA" };
 
-  const hallada = diccionario.get(escenarioId).get(clave);
-  if (!hallada)
-    return { ...base, puntos: 5, veredicto: "El Diablo no conoce eso.", pendiente: true };
+    if (!/\p{L}/u.test(clave) || clave.split(" ").length > 3)
+      return { ...r, veredicto: "Eso no es una respuesta." };
 
-  const [puntos, rarezaNpc, veredicto] = hallada;
-  return { id: escenarioId, estado: "VALIDO", puntos, rarezaNpc, veredicto };
+    const hallada = diccionario.get(id).get(clave);
+    if (hallada) {
+      const [puntos, rarezaNpc, veredicto] = hallada;
+      return { id, puntos, rarezaNpc, veredicto, estado: "VALIDO" };
+    }
+
+    const fallo = { ...r, puntos: 5, veredicto: "El Diablo no conoce eso." };
+    const categoria = escenarios.find((e) => e.id === id).enunciado;
+    pendientes.push({ resultado: fallo, dato: { categoria, respuesta: corta } });
+    return fallo;
+  });
+
+  if (pendientes.length) {
+    try {
+      const notas = await evaluar(REGLAS, pendientes.map((p) => p.dato));
+      pendientes.forEach(({ resultado }, i) => {
+        const { puntos, npc, veredicto } = notas[i];
+        Object.assign(resultado, {
+          puntos, veredicto, rarezaNpc: npc,
+          estado: puntos > 0 ? "VALIDO" : "NO_CUELA",
+        });
+      });
+    } catch (e) {
+      console.error(e.message); // se conservan los aciertos locales
+    }
+  }
+  return resultados;
 }

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import Cielo from "./game/cielo/Cielo.jsx";
+import Tierra from "./game/tierra/Tierra.jsx";
 import Infierno from "./game/infierno/Infierno.jsx";
 import { leer, guardar } from "./services/memoria.js";
 
@@ -22,21 +24,21 @@ export default function App() {
 
   return (
     <main>
-      <section id="cielo">
+      <section id="cielo" ref={Cielo}>
         <h1>↑ Cielo</h1>
         <p>Próximamente. San Pedro está en la pausa del café.</p>
-        <button onClick={() => ir("tierra")}>Bajar</button>
+        <button onClick={() => ir("Tierra")}>Bajar</button>
       </section>
-      <section id="tierra" ref={tierra}>
+      <section id="tierra" ref={Tierra}>
         <h1>● Tierra</h1>
         <p>Próximamente. Aún estamos en obras.</p>
-        <button onClick={() => ir("cielo")}>↑ Subir</button>
-        <button onClick={() => ir("infierno")}>↓ Bajar</button>
+        <button onClick={() => ir("Cielo")}>↑ Subir</button>
+        <button onClick={() => ir("Infierno")}>↓ Bajar</button>
       </section>
-      <section id="infierno">
+      <section id="infierno" ref={Infierno}>
         <h1>↓ Infierno</h1>
         <Infierno />
-        <button onClick={() => ir("tierra")}>↑ Volver</button>
+        <button onClick={() => ir("Tierra")}>↑ Volver</button>
       </section>
     </main>
   );
