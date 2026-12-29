@@ -1,5 +1,7 @@
 [
   { "id": "t1", "enunciado": "Tu suegra te pide opinión sobre su paella. Está cruda." },
   { "id": "t2", "enunciado": "Una paloma ha entrado en tu casa y parece tener un plan." },
-  { "id": "t3", "enunciado": "Eres presidente de la comunidad y hoy se vota el ascensor." }
+  { "id": "t3", "enunciado": "Eres presidente de la comunidad y hoy se vota el ascensor." },
+  { "id": "t4", "enunciado": "Te pilla la policia meando en una esquina." },
+  { "id": "t5", "enunciado": "Te confundes de vuelo y acabas en Gaza." }
 ]
