@@ -2,8 +2,9 @@ import { createServer } from "node:http";
 import sala from "./api/sala.js";
 import reto from "./api/reto.js";
 import juzgar from "./api/juzgar.js";
+import sesion from "./api/sesion.js";
 
-const rutas = { "/api/sala": sala, "/api/reto": reto, "/api/juzgar": juzgar };
+const rutas = { "/api/sala": sala, "/api/reto": reto, "/api/juzgar": juzgar, "/api/sesion": sesion };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");

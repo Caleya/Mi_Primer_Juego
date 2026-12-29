@@ -3,6 +3,7 @@ import { worlds, Icon, travelDuration, isMadridNight, RobotArt, Portal } from '.
 import { PLANOS } from './api'
 import { usePartida } from './usePartida'
 import Sala from './Sala'
+import Historia from './Historia'
 
 export default function App() {
   const [realm, setRealm] = useState(1)
@@ -164,7 +165,9 @@ export default function App() {
             </> : <>
               <h1 id="realm-title" ref={heading} tabIndex={-1} className="text-3xl leading-tight font-black tracking-tight sm:text-4xl">Veredicto<span className="text-[var(--accent)]">.</span></h1>
               <ul className="mt-3 space-y-2 text-base leading-relaxed text-[#dac9bd]">
-                {partida.notas.map((nota, i) => <li key={i}><strong>{nota.estado} · {nota.puntos}/100</strong> — {nota.veredicto}</li>)}
+                  {partida.notas.map((nota, i) => nota.historia
+                  ? <Historia key={i} capitulos={nota.historia} estado={nota.estado} puntos={nota.puntos}/>
+                  : <li key={i}><strong>{nota.estado} · {nota.puntos}/100</strong> — {nota.veredicto}</li>)}
               </ul>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button type="button" onClick={alMenu} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#755a4b] px-3 text-sm hover:border-[var(--bright)]"><Icon name="back" size={16}/> Al menú</button>

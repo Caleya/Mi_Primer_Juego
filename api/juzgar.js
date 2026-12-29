@@ -2,6 +2,7 @@ import { hoy } from "../src/main/js/partida/comun.js";
 import * as CIELO from "../src/main/js/partida/cielo.js";
 import * as TIERRA from "../src/main/js/partida/tierra.js";
 import * as INFIERNO from "../src/main/js/partida/infierno.js";
+import { exigirSesion } from "../src/main/js/inicioSesion/sesion.js";
 
 const PISOS = { CIELO, TIERRA, INFIERNO };
 const visitas = new Map();
@@ -9,6 +10,8 @@ const fallo = (res, status, error) => res.status(status).json({ error });
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
+  try { await exigirSesion(req); }
+  catch (e) { return fallo(res, e.status ?? 500, e.message); }
 
   const ip = req.headers["x-forwarded-for"] ?? "local";
   const ahora = Date.now();

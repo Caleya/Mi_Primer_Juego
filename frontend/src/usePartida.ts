@@ -4,7 +4,7 @@ import { api, type Plano } from './api'
 type Escenario = { id: string; enunciado: string }
 type Reto = { plano: Plano; fecha: string; escenarios: Escenario[] }
 type Jugada = { escenarioId: string; respuesta: string }
-type Nota = { estado: string; puntos: number; veredicto: string }
+type Nota = { estado: string; puntos: number; veredicto: string; historia?: string[] }
 
 export function usePartida(plano: Plano) {
   const [fase, setFase] = useState<'menu' | 'ronda' | 'resultado'>('menu')

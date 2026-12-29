@@ -14,7 +14,7 @@ export async function evaluar(reglas, datos) {
         { role: "system", content: `${BASE} ${reglas}` },
         { role: "user", content: JSON.stringify(datos) },
       ],
-      max_completion_tokens: 700,
+      max_completion_tokens: 900,
       chat_template_kwargs: { enable_thinking: false },
     }),
     signal: AbortSignal.timeout(20000),
@@ -27,6 +27,7 @@ export async function evaluar(reglas, datos) {
   if (json.resultados?.length !== datos.length) throw new Error("IA incompleta");
 
   return json.resultados.map((x) => ({
+    ...x,
     puntos: Math.min(100, Math.max(0, Math.round(Number(x.puntos)) || 0)),
     npc: Number.isFinite(x.npc) ? x.npc : null,
     veredicto: String(x.veredicto ?? "Sin comentarios.").slice(0, 300),
