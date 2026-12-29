@@ -185,6 +185,17 @@ function RobotCharacter({ realm, paint }: { realm: number; paint: (name: string)
           <path d={`M${-rx + 11} 23q${rx - 11} 25 ${rx * 2 - 22} 0`} fill="none" stroke="#c3dbd9" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round"/>
         </g>
       ))}
+      {survivor && <>
+        <g transform="rotate(9 248 303)" strokeLinejoin="round">
+          <path d="M178 296h68q8 6 0 13h-68q-7-6 0-13Z" fill="#79462d" stroke="#382d28" strokeWidth="2"/>
+          <path d="M186 299h53" stroke="#bc8560" strokeWidth="1.8" strokeLinecap="round"/>
+          <path d="M202 296h10v13h-10Z" fill="#e6b75e" stroke="#a2713e" strokeWidth="1.4"/>
+          <path d="M175 297h6v11h-6q-5-5 0-11Z" fill="#f49a62" stroke="#b44c37" strokeWidth="1.8"/>
+          <path d="M175 292q11-10 1-19t2-19q9-7 1-15" fill="none" stroke="#e5eee5" strokeWidth="3" strokeOpacity=".66" strokeLinecap="round"/>
+        </g>
+        <path d="M242 291l11 2-1 5-9-1Z" fill="#fffaea" stroke="#596667" strokeWidth="1"/>
+        <path d="m243 307 9 1 1 5-8-2Z" fill="#ccd6d2" stroke="#596667" strokeWidth="1"/>
+      </>}
       {angel && <>
         <path d="M299 267q-14-9-31 0-12 8-31 4 16 24 62 10 45 14 66-13-24 7-40-1-13-8-26 0Z" fill={paint('white')} stroke="#788ca7" strokeWidth="2"/>
         <path d="M250 311q7 19 22 24m7-20q7 34 25 49m18-45q-1 19-11 32m38-38q-4 15-15 22" fill="none" stroke="#8fa4c2" strokeWidth="2" strokeLinecap="round"/>
